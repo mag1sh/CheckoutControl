@@ -55,6 +55,17 @@ public class CheckoutServiceTests
         discountMock.Verify(x => x.GetDiscount("SAVE10"), Times.Once());
     }
 
+    [Test]
+    public void CalculateFinalPrice_Amount80NoDiscount_ReturnsResult()
+    {
+        var discountMock = new Mock<IDiscountService>();
+        var checkout = new CheckoutService(discountMock.Object);
+
+        discountMock.Verify(x => x.GetDiscount(""),Times.Never());
+        var result = checkout.CalculateFinalPrice(80m, "");
+        Assert.That(result, Is.EqualTo(80m));
+    }
+
     // ТУК ДОБАВЕТЕ СВОИТЕ ТЕСТОВЕ.
     // 1) [TestCase] за 99, 100 и 101
     // 2) Assert.Throws при отрицателна сума
