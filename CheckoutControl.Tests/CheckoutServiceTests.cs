@@ -64,7 +64,6 @@ public class CheckoutServiceTests
         var result = checkout.CalculateFinalPrice(80m, "");
         Assert.That(result, Is.EqualTo(80m));
 
-
         discountMock.Verify(x => x.GetDiscount(It.IsAny<string>()), Times.Never());
     }
 
