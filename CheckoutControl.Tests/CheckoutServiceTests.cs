@@ -47,6 +47,10 @@ public class CheckoutServiceTests
     {
         var discountMock = new Mock<IDiscountService>();
         discountMock.Setup(d => d.GetDiscount("SAVE10")).Returns(10m);
+
+        var checkout = new CheckoutService(discountMock.Object);
+        var result = checkout.CalculateFinalPrice(80m, "SAVE10");
+        Assert.That(result, Is.EqualTo(70m));
         
     }
 
