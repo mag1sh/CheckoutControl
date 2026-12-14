@@ -34,6 +34,14 @@ public class CheckoutServiceTests
         Assert.That(result, Is.EqualTo(expected));
     }
 
+    [Test]
+    public void IsFreeDelivery_NegativeAmount_ThrowsException()
+    {
+        var discountMock = new Mock<IDiscountService>();
+        var checkout = new CheckoutService(discountMock.Object);
+        Assert.Throws<ArgumentOutOfRangeException>(() => checkout.IsFreeDelivery(-1m));
+    }
+
     // ТУК ДОБАВЕТЕ СВОИТЕ ТЕСТОВЕ.
     // 1) [TestCase] за 99, 100 и 101
     // 2) Assert.Throws при отрицателна сума
