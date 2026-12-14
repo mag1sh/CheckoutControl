@@ -42,6 +42,14 @@ public class CheckoutServiceTests
         Assert.Throws<ArgumentOutOfRangeException>(() => checkout.IsFreeDelivery(-1m));
     }
 
+    [Test]
+    public void CalculateFinalPrice_ValidPromocode_ReturnsResult()
+    {
+        var discountMock = new Mock<IDiscountService>();
+        discountMock.Setup(d => d.GetDiscount("SAVE10")).Returns(10m);
+        
+    }
+
     // ТУК ДОБАВЕТЕ СВОИТЕ ТЕСТОВЕ.
     // 1) [TestCase] за 99, 100 и 101
     // 2) Assert.Throws при отрицателна сума
