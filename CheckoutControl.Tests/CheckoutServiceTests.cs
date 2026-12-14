@@ -1,6 +1,7 @@
 using CheckoutControl.Core;
 using Moq;
 using NUnit.Framework;
+using System.ComponentModel.DataAnnotations;
 
 namespace CheckoutControl.Tests;
 
@@ -20,6 +21,17 @@ public class CheckoutServiceTests
 
         // Assert
         Assert.That(actual, Is.True);
+    }
+
+    [TestCase(99, false)]
+    [TestCase(100, true)]
+    [TestCase(101, true)]
+    public void IsFreeDelivery_DifferentAmount_ReturnsExpected(decimal amount, bool expected)
+    {
+        var discountMock = new Mock<IDiscountService>();
+        var checkout = new CheckoutService(discountMock.Object);
+        var result = checkout.IsFreeDelivery(amount);
+        Assert.That(result, Is.EqualTo(expected));
     }
 
     // ТУК ДОБАВЕТЕ СВОИТЕ ТЕСТОВЕ.
