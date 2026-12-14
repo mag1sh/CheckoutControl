@@ -51,7 +51,8 @@ public class CheckoutServiceTests
         var checkout = new CheckoutService(discountMock.Object);
         var result = checkout.CalculateFinalPrice(80m, "SAVE10");
         Assert.That(result, Is.EqualTo(70m));
-        
+
+        discountMock.Verify(x => x.GetDiscount("SAVE10"), Times.Once());
     }
 
     // ТУК ДОБАВЕТЕ СВОИТЕ ТЕСТОВЕ.
